@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ролик с моим лицом: сцена из «Убить Билла»</title>
+  <style>
+    :root {
+      --text: #2c2c2c;
+      --muted: #6b6b6b;
+      --line: #e6e1d8;
+      --bg: #f7f4ef;
+      --card: #fff;
+      --accent: #b4532a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.55 "Segoe UI", Arial, sans-serif;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 22px 80px;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 26px;
+      margin: 42px 0 10px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 14px; }
+    .lead { color: var(--muted); margin-bottom: 28px; }
+    figure {
+      margin: 18px 0 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 10px;
+    }
+    img, video { width: 100%; display: block; }
+    figcaption {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 8px 4px 2px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    pre {
+      white-space: pre-wrap;
+      margin: 0;
+      font: 14px/1.45 Consolas, "Courier New", monospace;
+    }
+    ol, ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    .note { color: var(--muted); font-size: 15px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Если бы я снялась в «Убить Билла»</h1>
+    <p class="lead">Татьяна Желиховская. Сначала собираю лист со своим лицом, потом накладываю сетку, потом генерирую 15 секунд в Seedance 2.0. Павильон не снимала.</p>
+
+    <h2>Кто собрала этот ролик</h2>
+    <p>Я Татьяна Желиховская. Есть удостоверение о повышении квалификации АНО ВО «Московский университет «Синергия»: программа «Специалист по работе с системами искусственного интеллекта», 144 часа, 2026 год.</p>
+    <p>Такой ролик могу собрать с вашим лицом. Написать можно в Instagram: <a href="https://www.instagram.com/neuromoms.tata/">@neuromoms.tata</a>.</p>
+
+    <h2>1. Раскадровка с персонажем</h2>
+    <p>Загружаю своё фото в Gemini и собираю лист из шести кадров. Лицо одно и то же, меняется только ракурс.</p>
+    <div class="box">
+      <div class="label">Запрос в Gemini</div>
+      <pre>Сделай портретный лист: одно и то же лицо в шести кадрах, сетка 2 на 3.
+Кадры: анфас, три четверти влево, три четверти вправо, профиль влево, профиль вправо, анфас с улыбкой.
+Добавь лёгкий макияж, сделай тон кожи ровнее, волосы ровными и надень чёрную водолазку.
+Фон светло-серый, свет студийный, без ретуши и без смены черт лица.</pre>
+    </div>
+    <figure>
+      <img src="raskadrovka.jpg" alt="Лист из шести ракурсов одного лица">
+      <figcaption>Шаг 1. Чистый лист: шесть ракурсов, одно лицо, чёрная водолазка.</figcaption>
+    </figure>
+
+    <h2>2. Наложение сетки на фото</h2>
+    <p>На тот же лист накладываю ровную квадратную сетку. Она нужна, чтобы модель держала пропорции лица, а не подгоняла черты под новый кадр.</p>
+    <div class="box">
+      <div class="label">Промпт сетки</div>
+      <pre>Ultra-realistic edit of the original image. Add one uniform square grid overlay across the entire photo as a single flat layer.
+The grid must be thin, soft, semi-transparent, with light gray or white lines, evenly spaced in perfect squares. It should cover the whole frame consistently, including the face, body, clothing, and background, with the same size and spacing everywhere.
+Important constraints:
+use one continuous full-frame square grid
+do not create a separate grid for the face
+do not warp, bend, wrap, or project the grid to match facial contours
+do not distort the grid around eyes, nose, lips, or body
+the grid must remain flat and uniform across the image, like a transparent graphic overlay placed over the entire photo
+the face must stay fully visible and recognizable under the grid
+keep the grid subtle, elegant, and realistic, not too bold
+Maintain original lighting, colors, textures, and realism.
+No distortion of the subject or background.
+Minimal modern tech-style aesthetic.</pre>
+    </div>
+    <figure>
+      <img src="setka.jpg" alt="Тот же лист с квадратной сеткой">
+      <figcaption>Шаг 2. Тот же лист, уже с сеткой. Этот кадр идёт в Seedance как референс лица.</figcaption>
+    </figure>
+
+    <h2>3. Сценарий ролика и генерация</h2>
+    <p>Сначала прошу модель написать промпт сцены. Потом этот промпт вставляю в Seedance и через @ подставляю лист с сеткой.</p>
+    <div class="box">
+      <div class="label">Запрос на сценарий</div>
+      <pre>напиши Промт для seedance 2.0 видео с разных ракурсов на английском на 15 секунд. где девушка дерется в одежде из фильма убить Билла. сделай раскадровку для динамичного ролика</pre>
+    </div>
+    <div class="box">
+      <div class="label">Промпт для Seedance 2.0</div>
+      <pre>A young woman with face and appearance exactly matching @image1, wearing a bright yellow motorcycle tracksuit with a black stripe down each side, black fingerless gloves, black boots with a yellow sole. Her hair is pulled back tightly. She is the sole fighter and main character. Location: a large traditional Japanese wooden hall, tatami floor, paper screen walls with soft diffused light coming through. Night time. Cinematic high-contrast lighting, deep shadows, vivid saturated colors, ultra-realistic, 4K film quality.
+The video is 15 seconds long and consists of 7 continuous shots:
+Shot 1 — seconds 0 to 1.5. Extreme wide shot. The woman matching @image1 stands alone in the center of the vast empty wooden hall in her yellow tracksuit, back straight, arms at her sides, completely still. Dozens of fighters in black surround her in a wide circle. Dead silence. Camera slowly pushes in from above at a high angle. Tension building.
+Shot 2 — seconds 1.5 to 3. Low ground-level wide shot. The first attacker charges from the left. She pivots sharply — one explosive sidekick sends him flying across the tatami floor in slow motion, body skidding. Camera shakes on impact. 35mm wide lens, motion blur on her kick, sharp focus on her face — cold and focused.
+Shot 3 — seconds 3 to 5.5. Rapid dynamic handheld tracking shot circling her at waist height as she fights three attackers simultaneously. She blocks, strikes, spins — fluid and precise. Each hit lands with a sharp cinematic sound impact. Her yellow tracksuit cuts through the dark background like a flash of light. Fast cuts within the shot, extreme motion blur on fists and feet.
+Shot 4 — seconds 5.5 to 7. Overhead top-down shot looking straight down at the floor. She stands in the center, fighters falling outward from her in all directions like a radial explosion. She looks up directly into the camera — cold eyes, a small controlled breath. Bodies scattered around her on the tatami. Dramatic high-contrast light from above.
+Shot 5 — seconds 7 to 10. Slow-motion 120fps close-up side profile. One final large attacker swings a wooden staff at her. She catches it mid-air with both hands, a single frame freeze, then snaps it in half in extreme slow-mo. Splinters fly through the air catching the light. She drives her elbow into his jaw — impact in devastating slow motion. 85mm telephoto, ultra-shallow depth of field, golden rim light outlining her silhouette.
+Shot 6 — seconds 10 to 12. Wide low-angle shot from the floor looking up at her. She stands over the last fallen attacker, breathing steadily, completely composed. The hall around her is silent — all fighters down on the tatami floor. Paper screen walls glow softly behind her. She adjusts one glove slowly. Camera tilts up from the floor to frame her full body against the light.
+Shot 7 — seconds 12 to 15. Tight close-up on her face @image1 — a single drop of sweat on her temple, eyes sharp and cold, jaw set. Camera pulls back very slowly revealing the full destruction of the hall around her. She does not smile. Slow dramatic music swell. 135mm portrait lens, ultra-shallow depth of field, warm amber and deep shadow contrast, soft film grain. Hold on her face. Fade to black.
+Maintain full character consistency of @image1 and yellow tracksuit with black stripe across all 7 shots. Cinematic 4K, film quality, high-contrast dramatic lighting, continuous Japanese hall atmosphere throughout. Do not show graphic gore. Stylized cinematic action violence only.</pre>
+    </div>
+    <p>Захожу в Seedance 2.0 в Syntx AI, ставлю настройки и через @ вручную вставляю лист с сеткой в промпт.</p>
+    <ul>
+      <li>модель: Seedance 2.0</li>
+      <li>версия: Pro</li>
+      <li>режим: Omni Reference</li>
+      <li>разрешение этого ролика: 480p</li>
+      <li>кадр: 16:9</li>
+      <li>длительность: около 15 секунд</li>
+    </ul>
+    <p class="note">Этот ролик собран в 480p. Для следующей публикации лучше ставить 720p.</p>
+
+    <h2>Результат</h2>
+    <p>Готовый ролик: японский зал, жёлтый костюм, лицо с листа.</p>
+    <figure>
+      <video src="rezultat.mp4" controls playsinline preload="metadata"></video>
+      <figcaption>Результат. 15 секунд, горизонтальный кадр.</figcaption>
+    </figure>
+    <p>Ролик в Instagram: <a href="https://www.instagram.com/neuromoms.tata/reel/DhlwM_VBPml/">открыть рилс</a>.</p>
+  </main>
+</body>
+</html>
